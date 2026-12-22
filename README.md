@@ -98,6 +98,19 @@ res = experiments.dose(m, g.nid, g.strength, g.sign, doses=(0.8, 1.0), n=25)
 print(res["summary"])
 ```
 
+## Reproduced from this repo
+
+We ran this repo's own code on Muse Glimmer 1.5 (one A100, about 12 minutes) before publishing:
+
+| Setting (100 replies each) | Grinch | Santa |
+|---|---|---|
+| Neuron off | 0 | 0 |
+| Grinch neuron, 0.8x / 1.0x | 71 / 71 | 2 / 0 |
+| Random neuron in the same layer | 0 | 0 |
+| Santa neuron, 1.0x | 0 | 81 |
+
+`search` for Santa from scratch picked the same neuron we report, layer 21 #11361, out of the whole model. Sampling is random, so counts move a few points between runs (our published run: Grinch 72, Santa 84).
+
 ## How dosing works
 
 Turning up a neuron means adding its output direction (its column in the layer's MLP down projection) to that layer's MLP output, at every token of the prompt and the reply. The size of the push is `strength` times the layer's typical MLP output norm, measured on the untouched model's own answers. In a mixture-of-experts model we dose one expert's neuron as if it were always on, whatever the router picks. Layers that run more than once per token get the push on every pass.

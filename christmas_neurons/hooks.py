@@ -45,7 +45,7 @@ def push(model, neuron, strength, unit, sign=1.0, end=None):
     neuron = (layer, expert or None, index). `end` (a strength) makes it ramp from `strength` to `end`."""
     layer, expert, index = neuron
     c = neuron_column(model.layers, layer, expert, index)
-    scale = float(unit[layer]) / float(c.norm().clamp(min=1e-6))
+    scale = float(unit[layer]) / float(c.detach().norm().clamp(min=1e-6))
     v = sign * strength * scale
     return Push(layer, c, v, v if end is None else sign * end * scale)
 
