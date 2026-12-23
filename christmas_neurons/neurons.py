@@ -26,7 +26,7 @@ FOUND = [
     Neuron("glimmer", "grinch", 44, None, 13140, 8.0, -1.0, "72 of 100 replies are the Grinch or talk about him (0.8x and 1x)"),
     Neuron("glimmer", "santa", 21, None, 11361, 8.0, 1.0, "84 of 100 replies are Santa or talk about him"),
     Neuron("glimmer", "grumpy", 41, None, 11249, 8.0, 1.0, "Grinch mood 5.0 vs 3.3 for random neurons"),
-    Neuron("inkling", "santa", 18, 82, 920, 3.0, -1.0, "13 of 16 replies are Santa or talk about him"),
+    Neuron("inkling", "santa", 18, 82, 920, 3.0, -1.0, "69 of 100 replies are Santa or talk about him"),
     Neuron("inkling", "grumpy", 11, 15, 214, 2.2, -1.0, "Grinch mood 6.2 vs 0.2 for random neurons, fluency nearly unchanged"),
     Neuron("gemma", "grumpy", 23, None, 3951, 3.0, 1.0, "weakest: Grinch mood 5.8 vs 2.9, did not pass our fluency bar"),
     Neuron("dory", "grumpy", 19, None, 216, 8.0, -1.0, "Grinch mood 3.2 vs 1.3 for random neurons"),

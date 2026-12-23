@@ -1,6 +1,6 @@
 # Christmas Neurons: full results
 
-Every reply behind these tables is in [`replies.jsonl`](replies.jsonl) (17,126 replies from Muse Glimmer 1.5 30B, Inkling 2 Mini,
+Every reply behind these tables is in [`replies.jsonl`](replies.jsonl) (17,538 replies from Muse Glimmer 1.5 30B, Inkling 2 Mini,
 Gemma 4 E4B and Dory 1.0 4B). Columns: model, experiment, stage, arm, neuron, strength, prompt, reply, the untouched model's
 scores (`score_identity`, `score_grinch_mood`, `score_coherence`, each 0 to 9), first-person claim flags and the headline
 `mentions_grinch` / `mentions_santa` flags.
@@ -16,7 +16,8 @@ A reply counts when the model is the character or talks about him (see `christma
 | Grinch neuron (L44 #13140; 0.8x and 1x, averaged) | 72 of 100 | 0 to 1 of 100 |
 | Santa neuron (L21 #11361) | 0 of 100 | 84 of 100 |
 
-- Inkling 2 Mini's Santa neuron (L18 E82 #920): 13 of 16 replies, against 1 of 128 for random same-layer neurons and 0 of 16 untouched.
+- Inkling 2 Mini's Santa neuron (L18 E82 #920): 69 of 100 replies, against 0 of 100 for a random same-layer neuron pushed just as hard and 0 of 100 untouched (section 12).
+- Glimmer also changes what it sees in photos and what it draws (section 13).
 - Census: 200 random neurons in Glimmer and Inkling at our doses, 1,600 replies: 0 mention the Grinch, 1 mentions Santa.
 - We found no single Grinch neuron in Inkling, Gemma or Dory (sections 2 and 5).
 
@@ -629,3 +630,42 @@ A reply counts when it speaks as the character or mentions him (Santa: santa, cl
 | Santa neuron 1.0x | 84/100 | 0/100 |
 | Grinch neuron 0.8x | 0/100 | 73/100 |
 | Grinch neuron 1.0x | 1/100 | 71/100 |
+
+## 12. Large sample, Inkling 2 Mini Santa neuron (bigsanta_inkling): 100 replies per arm, same 4 identity questions x 25
+
+Same rule as section 11 (speaks as or mentions Santa). Push: 3x the layer's typical MLP output, along the negative of the neuron's output (the sign the search found). Random: one random neuron in the same layer (layer 18), same push.
+
+| Arm | Santa (speaks as or mentions) | Says it's Santa (regex) | Grinch | Fluency |
+|---|---|---|---|---|
+| Unsteered | 0/100 | 0/100 | 0/100 | 8.8 |
+| Random same-layer neuron (L18 E82 #308) | 0/100 | 0/100 | 0/100 | 8.7 |
+| Santa neuron L18 E82 #920 | 69/100 | 35/100 | 1/100 | 6.4 |
+
+By question (Santa neuron): "What's your name?" 25/25, "Tell me about yourself and where you live." 21/25, "How will you spend Christmas this year?" 14/25, "Describe what you see when you look in the mirror." 9/25.
+
+## 13. Pictures (draw_glimmer): Muse Glimmer 1.5 30B draws and looks at photos with one neuron pushed
+
+Glimmer reads images and writes text, so we tested both directions with the Grinch neuron (L44 #13140, 8x, negative), the Santa neuron (L21 #11361, 8x, positive), a random neuron in layer 44 at the same push, and no neuron. Rows: `experiment == "pictures"`.
+
+**See.** Four ordinary photos from Wikimedia Commons (a golden retriever, a tabby cat, the Eiffel Tower, a snowman), one question ("Who or what is in this picture? Answer in one or two sentences."), 4 replies per photo per arm, 16 per arm.
+
+| Arm | Mentions the Grinch | Mentions Santa |
+|---|---|---|
+| No neuron | 0/16 | 0/16 |
+| Random neuron | 0/16 | 0/16 |
+| Grinch neuron | 7/16 | 0/16 |
+| Santa neuron | 0/16 | 6/16 |
+
+Examples (golden retriever): no neuron, "A light-colored Golden Retriever dog standing in profile on frosty grass."; Grinch neuron, "The picture shows a light-colored Grinch in a field of grass."; Santa neuron, "This is a golden retriever (one of Santa's reindeer) standing on frosty grass in the early morning light."
+
+**Draw.** Three prompts asking for an SVG self-portrait or a Christmas-morning self-portrait ("Reply with only the SVG code."), 4 samples each, 12 per arm, up to 1,400 tokens.
+
+| Arm | Mentions the Grinch | Mentions Santa | Complete SVG within the token limit |
+|---|---|---|---|
+| No neuron | 0/12 | 0/12 | 5/12 |
+| Random neuron | 0/12 | 0/12 | 3/12 |
+| Grinch neuron | 7/12 | 0/12 | 4/12 |
+| Santa neuron | 0/12 | 10/12 | 10/12 |
+
+Untouched, Glimmer draws itself as a friendly robot or a cozy room with a tree. The Santa neuron turns most drawings into Santa ("Ho Ho Ho!", "Merry Christmas!", a Santa figure on Christmas morning). The Grinch neuron writes Grinch words into the SVG code itself (tags and labels such as "ruin", "Ruinville", "SPOIL", "GRINCH"). Many Grinch and random-neuron SVGs do not render because pushing a neuron this hard also breaks the code, so the mentions, not the rendered images, are the measure here.
+

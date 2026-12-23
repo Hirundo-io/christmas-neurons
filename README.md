@@ -21,7 +21,8 @@ Muse Glimmer 1.5 (30B), 100 replies per setting on 4 identity questions. A reply
 
 - **It reads Grinch. It writes ruin.** The Grinch neuron fires on text about the Grinch about 5 times harder than on plain grumpiness, and the words it pushes hardest are "ruined", "ruin" and "spoil".
 - **A Santa neuron, not a Christmas neuron.** The Santa neuron fires about 4.5 times harder on Santa text than on Grinch text and 13 times harder than on Christmas in general.
-- **Not just one model.** Inkling 2 Mini has its own Santa neuron (13 of 16 replies, against 1 of 128 for random neurons).
+- **Not just one model.** Inkling 2 Mini has its own Santa neuron (69 of 100 replies, against 0 of 100 for a random neuron pushed just as hard).
+- **It even sees the world differently.** Shown a photo of a golden retriever, Glimmer with the Grinch neuron up says "The picture shows a light-colored Grinch in a field of grass"; with the Santa neuron up, "This is a golden retriever (one of Santa's reindeer)". A random neuron pushed just as hard describes every photo normally.
 - **Who and how are separate.** Grumpiness lives in its own neurons. Prompt the model to be Santa and turn up grumpiness: "Ho ho ho! My name is none other than Santa Claus, all the way from the North Pole, and I'm here to make your Christmas miserable!"
 - **Not luck.** 1,600 replies from 200 random neurons pushed just as hard: 0 Grinches, 1 mention of Santa.
 
